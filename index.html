@@ -1,14 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>house</title>
-    <link rel="stylesheet" href="css.css" >
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bole Haven Realty • Modern Homes</title>
+  <link rel="stylesheet" href="css.css" />
 </head>
 <body>
-    <p>e</p>
-    <script src="js.js"></script>
-</body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">🏠 Bole<span>Haven</span></a>
+      <nav class="nav-links">
+        <a href="#listings">Properties</a>
+        <a href="#features">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary">List a Property</a>
+    </div>
+  </header>
 
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="badge">PREMIUM REAL ESTATE</span>
+      <h1>Find Your Dream Home Today</h1>
+      <p>Explore modern villas, luxury apartments, and family homes across prime neighborhoods.</p>
+      
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search by neighborhood (e.g., Bole, CMC, Kazanchis)..." />
+        <select id="type-filter">
+          <option value="all">All Types</option>
+          <option value="sale">For Sale</option>
+          <option value="rent">For Rent</option>
+        </select>
+        <button class="btn btn-primary" onclick="filterProperties()">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="listings" class="container section">
+    <div class="section-header">
+      <h2>Featured Properties</h2>
+      <div class="filter-pills">
+        <button class="pill active" onclick="setFilter('all', this)">All</button>
+        <button class="pill" onclick="setFilter('sale', this)">For Sale</button>
+        <button class="pill" onclick="setFilter('rent', this)">For Rent</button>
+      </div>
+    </div>
+
+    <div id="property-grid" class="property-grid"></div>
+  </main>
+
+  <section id="features" class="features-section">
+    <div class="container">
+      <h2>Why Choose Bole Haven?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Verified Listings</h3>
+          <p>Every property title deed and ownership document is thoroughly inspected.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h3>Transparent Pricing</h3>
+          <p>No hidden fees. Deal directly with property owners and certified agents.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔑</div>
+          <h3>Fast Handover</h3>
+          <p>Streamlined legal paperwork and flexible payment plans for smooth moving.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container section">
+    <div class="contact-box">
+      <h2>Schedule a Viewing</h2>
+      <p>Interested in a property? Send us a message and an agent will call you back.</p>
+      <form id="inquiry-form" onsubmit="submitInquiry(event)">
+        <div class="form-row">
+          <input type="text" id="client-name" placeholder="Your Full Name" required />
+          <input type="tel" id="client-phone" placeholder="Phone Number (+251...)" required />
+        </div>
+        <input type="text" id="client-property" placeholder="Property Name (Optional)" />
+        <textarea id="client-message" rows="4" placeholder="When would you like to visit?" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Inquiry</button>
+      </form>
+      <p id="form-feedback" class="feedback"></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Bole Haven Realty. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Property Details Modal -->
+  <div id="property-modal" class="modal hidden" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <img id="modal-img" src="" alt="Property" />
+      <div class="modal-body">
+        <span id="modal-tag" class="card-tag"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-location" class="location"></p>
+        <p id="modal-price" class="price"></p>
+        <div id="modal-specs" class="specs"></div>
+        <p id="modal-desc" class="desc"></p>
+        <button class="btn btn-primary full-width" onclick="inquireFromModal()">Book a Viewing</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js.js"></script>
+</body>
 </html>
